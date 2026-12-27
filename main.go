@@ -9,11 +9,14 @@ func main() {
 	println("hello world counter")
 	// _表示不需要关注这个变量
 	data, _ := os.ReadFile("examples/word.txt")
-	wordCount := countWords(data)
+	wordCount := CountWords(data)
 	fmt.Println(wordCount)
 }
 
-func countWords(data []byte) int {
+func CountWords(data []byte) int {
+	if len(data) == 0 {
+		return 0
+	}
 	wordCount := 0
 	for _, x := range data {
 		if x == ' ' {
